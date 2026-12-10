@@ -249,99 +249,97 @@ export function InquiryForm({
           </label>
 
           <div ref={dropdownRef} className="relative">
-          <div className="flex items-center w-full h-11 rounded-md bg-[#fafafa] border border-[#d4d4d8] focus-within:border-[#22c55e] focus-within:bg-white transition-colors">
-            <button
-              type="button"
-              disabled={submitting}
-              onClick={() => setDropdownOpen((open) => !open)}
-              aria-haspopup="listbox"
-              aria-expanded={dropdownOpen}
-              aria-label="Select country code"
-              className="h-full px-2.5 sm:px-3.5 inline-flex items-center gap-1.5 sm:gap-2 text-[13.5px] sm:text-[14px] font-medium text-[#0a0a0a] hover:bg-[#f4f4f5] rounded-l-md border-r border-[#e4e4e7] transition-colors shrink-0 cursor-pointer disabled:opacity-60"
-            >
-              <span className="px-1.5 py-0.5 rounded bg-[#0a0a0a] text-[#22c55e] text-[10.5px] sm:text-[11px] font-bold tracking-wide leading-none">
-                {formData.country.iso}
-              </span>
-              <span>{formData.country.code}</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 text-[#52525b] transition-transform duration-200 ${
-                  dropdownOpen ? 'rotate-180' : ''
-                }`}
+            <div className="flex items-center w-full h-11 rounded-md bg-[#fafafa] border border-[#d4d4d8] focus-within:border-[#22c55e] focus-within:bg-white transition-colors">
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => setDropdownOpen((open) => !open)}
+                aria-haspopup="listbox"
+                aria-expanded={dropdownOpen}
+                aria-label="Select country code"
+                className="h-full px-2.5 sm:px-3.5 inline-flex items-center gap-1.5 sm:gap-2 text-[13.5px] sm:text-[14px] font-medium text-[#0a0a0a] hover:bg-[#f4f4f5] rounded-l-md border-r border-[#e4e4e7] transition-colors shrink-0 cursor-pointer disabled:opacity-60"
+              >
+                <span className="px-1.5 py-0.5 rounded bg-[#0a0a0a] text-[#22c55e] text-[10.5px] sm:text-[11px] font-bold tracking-wide leading-none">
+                  {formData.country.iso}
+                </span>
+                <span>{formData.country.code}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-[#52525b] transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''
+                    }`}
+                />
+              </button>
+
+              <input
+                id={`${idPrefix}-mobile`}
+                name="mobile"
+                type="tel"
+                required
+                disabled={submitting}
+                value={formData.mobile}
+                onChange={handleChange}
+                placeholder="98765 43210"
+                className="flex-1 min-w-0 h-full px-3 sm:px-3.5 bg-transparent text-[14px] text-[#0a0a0a] placeholder:text-[#71717a] focus:outline-none rounded-r-md disabled:opacity-60"
               />
-            </button>
+            </div>
 
-            <input
-              id={`${idPrefix}-mobile`}
-              name="mobile"
-              type="tel"
-              required
-              disabled={submitting}
-              value={formData.mobile}
-              onChange={handleChange}
-              placeholder="98765 43210"
-              className="flex-1 min-w-0 h-full px-3 sm:px-3.5 bg-transparent text-[14px] text-[#0a0a0a] placeholder:text-[#71717a] focus:outline-none rounded-r-md disabled:opacity-60"
-            />
-          </div>
+            {dropdownOpen && (
+              <div
+                role="listbox"
+                aria-label="Country codes"
+                className="absolute left-0 top-[calc(100%+6px)] z-30 w-full sm:w-72 rounded-lg bg-white border border-[#d4d4d8] shadow-[0_16px_40px_-10px_rgba(10,10,10,0.18)] overflow-hidden"
+              >
+                <div className="p-2 border-b border-[#f0f0f2] bg-[#fafafa]">
+                  <div className="flex items-center gap-2 px-2.5 h-8 rounded-md bg-white border border-[#e4e4e7]">
+                    <Search className="w-3.5 h-3.5 text-[#52525b] shrink-0" />
+                    <input
+                      type="text"
+                      value={countrySearch}
+                      onChange={(e) => setCountrySearch(e.target.value)}
+                      placeholder="Search country or +code..."
+                      autoFocus
+                      className="w-full bg-transparent text-[12.5px] text-[#0a0a0a] placeholder:text-[#71717a] focus:outline-none"
+                    />
+                  </div>
+                </div>
 
-          {dropdownOpen && (
-            <div
-              role="listbox"
-              aria-label="Country codes"
-              className="absolute left-0 top-[calc(100%+6px)] z-30 w-full sm:w-72 rounded-lg bg-white border border-[#d4d4d8] shadow-[0_16px_40px_-10px_rgba(10,10,10,0.18)] overflow-hidden"
-            >
-              <div className="p-2 border-b border-[#f0f0f2] bg-[#fafafa]">
-                <div className="flex items-center gap-2 px-2.5 h-8 rounded-md bg-white border border-[#e4e4e7]">
-                  <Search className="w-3.5 h-3.5 text-[#52525b] shrink-0" />
-                  <input
-                    type="text"
-                    value={countrySearch}
-                    onChange={(e) => setCountrySearch(e.target.value)}
-                    placeholder="Search country or +code..."
-                    autoFocus
-                    className="w-full bg-transparent text-[12.5px] text-[#0a0a0a] placeholder:text-[#71717a] focus:outline-none"
-                  />
+                <div className="max-h-52 overflow-y-auto py-1">
+                  {filteredCountries.length === 0 ? (
+                    <div className="px-3.5 py-3 text-[12.5px] text-[#52525b]">
+                      No country found
+                    </div>
+                  ) : (
+                    filteredCountries.map((item) => {
+                      const selected =
+                        item.iso === formData.country.iso &&
+                        item.code === formData.country.code;
+                      return (
+                        <button
+                          key={`${item.iso}-${item.code}`}
+                          type="button"
+                          role="option"
+                          aria-selected={selected}
+                          onClick={() => handleSelectCountry(item)}
+                          className={`w-full px-3.5 py-2 flex items-center justify-between text-left text-[13px] transition-colors cursor-pointer ${selected
+                              ? 'bg-[#f0fdf4] text-[#0a0a0a] font-semibold'
+                              : 'text-[#27272a] hover:bg-[#f4f4f5]'
+                            }`}
+                        >
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-7 text-center py-0.5 rounded bg-[#0a0a0a] text-[#22c55e] text-[10.5px] font-bold shrink-0">
+                              {item.iso}
+                            </span>
+                            <span className="truncate">{item.name}</span>
+                          </span>
+                          <span className="text-[12.5px] font-semibold text-[#16a34a] ml-3 shrink-0">
+                            {item.code}
+                          </span>
+                        </button>
+                      );
+                    })
+                  )}
                 </div>
               </div>
-
-              <div className="max-h-52 overflow-y-auto py-1">
-                {filteredCountries.length === 0 ? (
-                  <div className="px-3.5 py-3 text-[12.5px] text-[#52525b]">
-                    No country found
-                  </div>
-                ) : (
-                  filteredCountries.map((item) => {
-                    const selected =
-                      item.iso === formData.country.iso &&
-                      item.code === formData.country.code;
-                    return (
-                      <button
-                        key={`${item.iso}-${item.code}`}
-                        type="button"
-                        role="option"
-                        aria-selected={selected}
-                        onClick={() => handleSelectCountry(item)}
-                        className={`w-full px-3.5 py-2 flex items-center justify-between text-left text-[13px] transition-colors cursor-pointer ${
-                          selected
-                            ? 'bg-[#f0fdf4] text-[#0a0a0a] font-semibold'
-                            : 'text-[#27272a] hover:bg-[#f4f4f5]'
-                        }`}
-                      >
-                        <span className="flex items-center gap-2.5 min-w-0">
-                          <span className="w-7 text-center py-0.5 rounded bg-[#0a0a0a] text-[#22c55e] text-[10.5px] font-bold shrink-0">
-                            {item.iso}
-                          </span>
-                          <span className="truncate">{item.name}</span>
-                        </span>
-                        <span className="text-[12.5px] font-semibold text-[#16a34a] ml-3 shrink-0">
-                          {item.code}
-                        </span>
-                      </button>
-                    );
-                  })
-                )}
-              </div>
-            </div>
-          )}
+            )}
           </div>
         </div>
       </div>
@@ -351,7 +349,7 @@ export function InquiryForm({
           htmlFor={`${idPrefix}-query`}
           className="block text-[13px] font-semibold text-[#0a0a0a] mb-2"
         >
-          Query <span className="text-[#16a34a]">*</span>
+          Message <span className="text-[#16a34a]">*</span>
         </label>
         <textarea
           id={`${idPrefix}-query`}
