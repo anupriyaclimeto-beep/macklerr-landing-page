@@ -13,7 +13,7 @@ export default function App() {
   return (
     <div
       id="top"
-      className="relative min-h-screen bg-[#fafafa] text-[#0a0a0a] flex flex-col"
+      className="relative min-h-screen overflow-x-hidden bg-[#fafafa] text-[#0a0a0a] flex flex-col"
     >
       <BackgroundMotion />
       <Navbar onOpenContact={() => setContactOpen(true)} />
@@ -22,7 +22,7 @@ export default function App() {
         <ContactSection />
       </main>
       <div className="relative z-10">
-        <Footer onOpenContact={() => setContactOpen(true)} />
+        <Footer />
       </div>
       <ContactModal
         open={contactOpen}

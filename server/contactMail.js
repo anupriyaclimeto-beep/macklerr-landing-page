@@ -1,10 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import nodemailer from 'nodemailer';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ENV_PATH = path.resolve(__dirname, '..', '.env');
+const ENV_PATH = path.resolve(process.cwd(), '.env');
 
 export function loadEnvFile() {
   if (!fs.existsSync(ENV_PATH)) return;

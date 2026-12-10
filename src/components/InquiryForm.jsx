@@ -233,9 +233,9 @@ export function InquiryForm({
               aria-haspopup="listbox"
               aria-expanded={dropdownOpen}
               aria-label="Select country code"
-              className="h-full px-3.5 inline-flex items-center gap-2 text-[14px] font-medium text-[#0a0a0a] hover:bg-[#f4f4f5] rounded-l-md border-r border-[#e4e4e7] transition-colors shrink-0 cursor-pointer disabled:opacity-60"
+              className="h-full px-2.5 sm:px-3.5 inline-flex items-center gap-1.5 sm:gap-2 text-[13.5px] sm:text-[14px] font-medium text-[#0a0a0a] hover:bg-[#f4f4f5] rounded-l-md border-r border-[#e4e4e7] transition-colors shrink-0 cursor-pointer disabled:opacity-60"
             >
-              <span className="px-1.5 py-0.5 rounded bg-[#0a0a0a] text-[#22c55e] text-[11px] font-bold tracking-wide leading-none">
+              <span className="px-1.5 py-0.5 rounded bg-[#0a0a0a] text-[#22c55e] text-[10.5px] sm:text-[11px] font-bold tracking-wide leading-none">
                 {formData.country.iso}
               </span>
               <span>{formData.country.code}</span>
@@ -255,7 +255,7 @@ export function InquiryForm({
               value={formData.mobile}
               onChange={handleChange}
               placeholder="98765 43210"
-              className="flex-1 h-full px-3.5 bg-transparent text-[14px] text-[#0a0a0a] placeholder:text-[#71717a] focus:outline-none rounded-r-md disabled:opacity-60"
+              className="flex-1 min-w-0 h-full px-3 sm:px-3.5 bg-transparent text-[14px] text-[#0a0a0a] placeholder:text-[#71717a] focus:outline-none rounded-r-md disabled:opacity-60"
             />
           </div>
 
@@ -263,7 +263,7 @@ export function InquiryForm({
             <div
               role="listbox"
               aria-label="Country codes"
-              className="absolute left-0 top-[calc(100%+6px)] z-30 w-72 rounded-lg bg-white border border-[#d4d4d8] shadow-[0_16px_40px_-10px_rgba(10,10,10,0.18)] overflow-hidden"
+              className="absolute left-0 top-[calc(100%+6px)] z-30 w-full sm:w-72 rounded-lg bg-white border border-[#d4d4d8] shadow-[0_16px_40px_-10px_rgba(10,10,10,0.18)] overflow-hidden"
             >
               <div className="p-2 border-b border-[#f0f0f2] bg-[#fafafa]">
                 <div className="flex items-center gap-2 px-2.5 h-8 rounded-md bg-white border border-[#e4e4e7]">
@@ -341,18 +341,18 @@ export function InquiryForm({
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+      <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 sm:gap-4 pt-1">
         <div className="min-h-[20px]">
           {submitted && (
-            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#16a34a]">
-              <Check className="w-4 h-4" />
-              {successMessage}
+            <span className="inline-flex items-start gap-1.5 text-[13px] font-semibold text-[#16a34a]">
+              <Check className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{successMessage}</span>
             </span>
           )}
           {errorMessage && (
-            <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-red-600">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              {errorMessage}
+            <span className="inline-flex items-start gap-1.5 text-[13px] font-medium text-red-600">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{errorMessage}</span>
             </span>
           )}
         </div>
@@ -360,7 +360,7 @@ export function InquiryForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2.5 bg-[#0a0a0a] hover:bg-[#1a1a1a] disabled:opacity-65 text-white text-[14px] font-semibold px-7 py-3.5 rounded-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed group"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#0a0a0a] hover:bg-[#1a1a1a] disabled:opacity-65 text-white text-[14px] font-semibold px-7 py-3.5 rounded-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed group shrink-0"
         >
           {submitting ? (
             <>
