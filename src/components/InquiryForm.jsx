@@ -39,6 +39,7 @@ export function InquiryForm({
 }) {
   const [formData, setFormData] = useState({
     fullName: '',
+    companyName: '',
     email: '',
     country: COUNTRY_CODES[0],
     mobile: '',
@@ -118,6 +119,7 @@ export function InquiryForm({
     const payload = {
       source,
       full_name: formData.fullName.trim(),
+      company_name: formData.companyName.trim(),
       email: formData.email.trim(),
       country_code: formData.country.code,
       mobile: formData.mobile.trim(),
@@ -165,6 +167,7 @@ export function InquiryForm({
     setFormData((prev) => ({
       ...prev,
       fullName: '',
+      companyName: '',
       email: '',
       mobile: '',
       query: '',
@@ -197,6 +200,28 @@ export function InquiryForm({
 
         <div>
           <label
+            htmlFor={`${idPrefix}-companyName`}
+            className="block text-[13px] font-semibold text-[#0a0a0a] mb-2"
+          >
+            Company Name <span className="text-[#16a34a]">*</span>
+          </label>
+          <input
+            id={`${idPrefix}-companyName`}
+            name="companyName"
+            type="text"
+            required
+            disabled={submitting}
+            value={formData.companyName}
+            onChange={handleChange}
+            placeholder="Enter your company name"
+            className="w-full h-11 px-4 rounded-md bg-[#fafafa] border border-[#d4d4d8] text-[14px] text-[#0a0a0a] placeholder:text-[#71717a] focus:outline-none focus:border-[#22c55e] focus:bg-white transition-colors disabled:opacity-60"
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label
             htmlFor={`${idPrefix}-email`}
             className="block text-[13px] font-semibold text-[#0a0a0a] mb-2"
           >
@@ -214,17 +239,16 @@ export function InquiryForm({
             className="w-full h-11 px-4 rounded-md bg-[#fafafa] border border-[#d4d4d8] text-[14px] text-[#0a0a0a] placeholder:text-[#71717a] focus:outline-none focus:border-[#22c55e] focus:bg-white transition-colors disabled:opacity-60"
           />
         </div>
-      </div>
 
-      <div>
-        <label
-          htmlFor={`${idPrefix}-mobile`}
-          className="block text-[13px] font-semibold text-[#0a0a0a] mb-2"
-        >
-          Mobile <span className="text-[#16a34a]">*</span>
-        </label>
+        <div>
+          <label
+            htmlFor={`${idPrefix}-mobile`}
+            className="block text-[13px] font-semibold text-[#0a0a0a] mb-2"
+          >
+            Mobile <span className="text-[#16a34a]">*</span>
+          </label>
 
-        <div ref={dropdownRef} className="relative">
+          <div ref={dropdownRef} className="relative">
           <div className="flex items-center w-full h-11 rounded-md bg-[#fafafa] border border-[#d4d4d8] focus-within:border-[#22c55e] focus-within:bg-white transition-colors">
             <button
               type="button"
@@ -318,6 +342,7 @@ export function InquiryForm({
               </div>
             </div>
           )}
+          </div>
         </div>
       </div>
 

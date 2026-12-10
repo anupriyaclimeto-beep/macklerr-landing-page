@@ -55,17 +55,26 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
-export async function sendContactEmail({ source, full_name, email, country_code, mobile, query }) {
+export async function sendContactEmail({
+  source,
+  full_name,
+  company_name = '',
+  email,
+  country_code,
+  mobile,
+  query,
+}) {
   loadEnvFile();
   const toEmail = process.env.CONTACT_TO_EMAIL || 'info@maklerr.com';
   const formLabel = source === 'waitlist' ? 'Waitlist Form' : 'Contact Us Form';
-  const subject = `[maklerr. ${formLabel}] New submission from ${full_name}`;
+  const subject = `[maklerr. ${formLabel}] New submission from ${full_name}${company_name ? ` (${company_name})` : ''}`;
   const fullPhone = `${country_code} ${mobile}`;
 
   const textBody = [
     `New ${formLabel} submission on maklerr.`,
     '',
     `Name: ${full_name}`,
+    `Company: ${company_name || '-'}`,
     `Email: ${email}`,
     `Mobile: ${fullPhone}`,
     `Source: ${formLabel}`,
@@ -80,6 +89,7 @@ export async function sendContactEmail({ source, full_name, email, country_code,
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
         <tr><td style="padding: 8px; border: 1px solid #e4e4e7; font-weight: bold; width: 130px;">Source</td><td style="padding: 8px; border: 1px solid #e4e4e7;">${escapeHtml(formLabel)}</td></tr>
         <tr><td style="padding: 8px; border: 1px solid #e4e4e7; font-weight: bold;">Full Name</td><td style="padding: 8px; border: 1px solid #e4e4e7;">${escapeHtml(full_name)}</td></tr>
+        <tr><td style="padding: 8px; border: 1px solid #e4e4e7; font-weight: bold;">Company Name</td><td style="padding: 8px; border: 1px solid #e4e4e7;">${escapeHtml(company_name || '-')}</td></tr>
         <tr><td style="padding: 8px; border: 1px solid #e4e4e7; font-weight: bold;">Email</td><td style="padding: 8px; border: 1px solid #e4e4e7;">${escapeHtml(email)}</td></tr>
         <tr><td style="padding: 8px; border: 1px solid #e4e4e7; font-weight: bold;">Mobile</td><td style="padding: 8px; border: 1px solid #e4e4e7;">${escapeHtml(fullPhone)}</td></tr>
       </table>
@@ -147,18 +157,27 @@ export async function handleContactRequest(req, res) {
   try {
     const body = await readJsonBody(req);
     const full_name = String(body.full_name || '').trim();
+    const company_name = String(body.company_name || '').trim();
     const email = String(body.email || '').trim();
     const country_code = String(body.country_code || '').trim();
     const mobile = String(body.mobile || '').trim();
     const query = String(body.query || '').trim();
     const source = body.source === 'waitlist' ? 'waitlist' : 'contact';
 
-    if (!full_name || !email || !mobile || !query) {
+    if (!full_name || !company_name || !email || !mobile || !query) {
       sendJson(res, 400, { ok: false, error: 'Missing required fields' });
       return;
     }
 
-    await sendContactEmail({ source, full_name, email, country_code, mobile, query });
+    await sendContactEmail({
+      source,
+      full_name,
+      company_name,
+      email,
+      country_code,
+      mobile,
+      query,
+    });
     sendJson(res, 200, { ok: true });
   } catch (err) {
     console.error('Contact email failed:', err.message);
