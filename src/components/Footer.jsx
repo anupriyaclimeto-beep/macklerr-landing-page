@@ -21,7 +21,7 @@ export function Footer() {
 
         {/* Bottom Row */}
         <div className="pt-5 sm:pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 text-[12.5px] text-white/75 md:pr-14">
-          <div>© 2025 maklerr. All rights reserved.</div>
+          <div>© 2026 maklerr. All rights reserved.</div>
 
           <a
             href="mailto:info@maklerr.com"
