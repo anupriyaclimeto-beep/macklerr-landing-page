@@ -1,4 +1,4 @@
-import { Mail, Phone } from 'lucide-react';
+import { Mail } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -21,25 +21,15 @@ export function Footer() {
 
         {/* Bottom Row */}
         <div className="pt-5 sm:pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 text-[12.5px] text-white/75 md:pr-14">
-          <div>© 2026 maklerr. All rights reserved.</div>
+          <div>© 2025 maklerr. All rights reserved.</div>
 
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <a
-              href="mailto:info@maklerr.com"
-              className="inline-flex items-center gap-1.5 hover:text-[#22c55e] transition-colors"
-            >
-              <Mail className="w-3.5 h-3.5 text-[#22c55e]" />
-              <span>info@maklerr.com</span>
-            </a>
-            <span className="text-white/25">|</span>
-            <a
-              href="tel:+919039946410"
-              className="inline-flex items-center gap-1.5 hover:text-[#22c55e] transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#22c55e]" />
-              <span>+91-9039946410</span>
-            </a>
-          </div>
+          <a
+            href="mailto:info@maklerr.com"
+            className="inline-flex items-center gap-1.5 hover:text-[#22c55e] transition-colors self-start sm:self-auto"
+          >
+            <Mail className="w-3.5 h-3.5 text-[#22c55e]" />
+            <span>info@maklerr.com</span>
+          </a>
         </div>
       </div>
     </footer>
