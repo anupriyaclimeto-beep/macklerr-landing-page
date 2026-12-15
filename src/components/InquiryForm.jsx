@@ -277,7 +277,7 @@ export function InquiryForm({
                 disabled={submitting}
                 value={formData.mobile}
                 onChange={handleChange}
-                placeholder="98765 43210"
+                placeholder="Enter your mobile number"
                 className="flex-1 min-w-0 h-full px-3 sm:px-3.5 bg-transparent text-[14px] text-[#0a0a0a] placeholder:text-[#71717a] focus:outline-none rounded-r-md disabled:opacity-60"
               />
             </div>
